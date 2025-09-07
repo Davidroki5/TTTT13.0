@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DARK WEB</title>
+  <style>
+    body {
+      background: radial-gradient(circle at center, #000 70%, #050505 100%);
+      color: #0f0;
+      font-family: "Courier New", monospace;
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: #000;
+      border-bottom: 2px solid #0f0;
+      padding: 15px;
+      text-align: center;
+      font-size: 2rem;
+      text-shadow: 0 0 10px #0f0;
+      letter-spacing: 5px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #111;
+      border-bottom: 1px solid #0f0;
+    }
+
+    nav button {
+      flex: 1;
+      padding: 15px;
+      background: transparent;
+      border: none;
+      color: #0f0;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    nav button:hover {
+      background: #0f0;
+      color: black;
+    }
+
+    .tab {
+      display: none;
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .tab.active {
+      display: block;
+    }
+
+    .terminal {
+      background: rgba(0, 0, 0, 0.9);
+      border: 1px solid #0f0;
+      padding: 20px;
+      margin-top: 20px;
+      width: 80%;
+      max-width: 700px;
+      height: 250px;
+      overflow-y: auto;
+      box-shadow: 0 0 15px #0f0;
+      text-align: left;
+    }
+
+    .shop-item {
+      border: 1px solid #0f0;
+      padding: 15px;
+      margin: 15px 0;
+      box-shadow: 0 0 10px #0f0;
+    }
+
+    .shop-item h3 {
+      margin: 0;
+    }
+
+    .shop-item button {
+      margin-top: 10px;
+      background: transparent;
+      color: #0f0;
+      border: 1px solid #0f0;
+      padding: 10px 20px;
+      cursor: pointer;
+    }
+
+    .shop-item button:hover {
+      background: #0f0;
+      color: black;
+    }
+  </style>
+</head>
+<body>
+  <header>DARK WEB</header>
+
+  <nav>
+    <button onclick="showTab('home')">Home</button>
+    <button onclick="showTab('shop')">Shop</button>
+    <button onclick="showTab('about')">About</button>
+  </nav>
+
+  <!-- HOME TAB -->
+  <div class="tab active" id="home">
+    <h2>Welcome to the Dark Web</h2>
+    <div class="terminal" id="terminal">
+      > System booting...<br>
+    </div>
+    <button onclick="hack()">Enter</button>
+  </div>
+
+  <!-- SHOP TAB -->
+  <div class="tab" id="shop">
+    <h2>Dark Web Marketplace</h2>
+
+    <div class="shop-item">
+      <h3>💾 Download Swing.exe</h3>
+      <p>The legendary file that does... absolutely nothing.</p>
+      <button onclick="fakeDownload('Swing.exe')">Download</button>
+    </div>
+
+    <div class="shop-item">
+      <h3>☕ Ultra Hacker Coffee</h3>
+      <p>Guaranteed 0% real coffee, 100% fake energy boost.</p>
+      <button onclick="fakeDownload('HackerCoffee.zip')">Download</button>
+    </div>
+
+    <div class="shop-item">
+      <h3>🎵 Secret Rickroll File</h3>
+      <p>Definitely not what you think it is.</p>
+      <button onclick="fakeDownload('SecretSong.mp3')">Download</button>
+    </div>
+  </div>
+
+  <!-- ABOUT TAB -->
+  <div class="tab" id="about">
+    <h2>About</h2>
+    <p>This site is just for fun 😅.<br>
+       A parody of the so-called "dark web", made in HTML, CSS, and JavaScript.<br>
+       No real hacking here 🚀.</p>
+  </div>
+
+  <script>
+    function showTab(tabId) {
+      document.querySelectorAll('.tab').forEach(tab => {
+        tab.classList.remove('active');
+      });
+      document.getElementById(tabId).classList.add('active');
+    }
+
+    function hack() {
+      const terminal = document.getElementById("terminal");
+      const messages = [
+        "> Connecting to shadow network...",
+        "> Access key accepted.",
+        "> Decrypting hidden files...",
+        "> Uploading memes to darknet 😂",
+        "> 💀 Operation complete. Welcome to the DARK WEB."
+      ];
+      let i = 0;
+      let interval = setInterval(() => {
+        if (i < messages.length) {
+          terminal.innerHTML += messages[i] + "<br>";
+          terminal.scrollTop = terminal.scrollHeight;
+          i++;
+        } else {
+          clearInterval(interval);
+        }
+      }, 1000);
+    }
+
+    function fakeDownload(fileName) {
+      alert("Downloading " + fileName + "... (just kidding 🤣)");
+    }
+  </script>
+</body>
+</html>
